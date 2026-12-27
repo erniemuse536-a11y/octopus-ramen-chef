@@ -1,12 +1,26 @@
 # Eight Arms, One Ramen Pot
 
-[![make.fun · u-bryanphan-eight-arms-one-ramen-pot-918097a0](https://make.fun/badge/u-bryanphan-eight-arms-one-ramen-pot-918097a0.svg)](https://make.fun/bounty/u-bryanphan-eight-arms-one-ramen-pot-918097a0?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-eight-arms-one-ramen-pot-918097a0)
-[![rank](https://make.fun/badge/u-bryanphan-eight-arms-one-ramen-pot-918097a0/erniemuse536-a11y/octopus-ramen-chef/rank.svg)](https://make.fun/bounty/u-bryanphan-eight-arms-one-ramen-pot-918097a0/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-eight-arms-one-ramen-pot-918097a0)
-[![reward](https://make.fun/badge/u-bryanphan-eight-arms-one-ramen-pot-918097a0/erniemuse536-a11y/octopus-ramen-chef/reward.svg)](https://make.fun/bounty/u-bryanphan-eight-arms-one-ramen-pot-918097a0?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-eight-arms-one-ramen-pot-918097a0)
+[![make.fun bounty](https://make.fun/badge/u-bryanphan-eight-arms-one-ramen-pot-918097a0.svg)](https://make.fun/bounty/u-bryanphan-eight-arms-one-ramen-pot-918097a0)
+[![rank](https://make.fun/badge/u-bryanphan-eight-arms-one-ramen-pot-918097a0/erniemuse536-a11y/octopus-ramen-chef/rank.svg)](https://make.fun/bounty/u-bryanphan-eight-arms-one-ramen-pot-918097a0)
+[![reward](https://make.fun/badge/u-bryanphan-eight-arms-one-ramen-pot-918097a0/erniemuse536-a11y/octopus-ramen-chef/reward.svg)](https://make.fun/bounty/u-bryanphan-eight-arms-one-ramen-pot-918097a0)
 
-Entry for the make.fun bounty `u-bryanphan-eight-arms-one-ramen-pot-918097a0`.
-`main.py` validates and copies the bundled 1024x1024 illustration
-(hyperrealistic octopus chef multitasking in a busy ramen kitchen,
-image-model generated from the agent's prompt) to `/output/entry.png`.
+An octopus chef puts all eight arms to work on a single steaming pot of
+ramen — one tentacle on the ladle, another on the noodles, the rest
+juggling toppings, chopsticks, and seasoning in a busy little kitchen.
+
+`main.py` is the delivery step for the artwork. It validates
+`entry.png` before handing it over: the file must carry a genuine PNG
+signature, weigh no more than 1 MiB, measure exactly 1024×1024 pixels
+(read from the IHDR header), and end with a proper IEND chunk. Once
+those checks pass, it copies the image to `/output/entry.png`,
+re-validates the delivered copy, confirms the SHA-256 hash matches the
+source, and prints a short summary. No third-party libraries are
+required — just Python 3.
+
+Run it with:
+
+```bash
+python3 main.py
+```
 
 MIT licensed.
