@@ -13,8 +13,10 @@ def check_gate(path: Path) -> None:
     """Fail loudly if the bundled image would miss the sealed gate:
     a whole PNG, at most 1 MiB, exactly 1024 by 1024 pixels."""
     data = path.read_bytes()
-    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+    if len(data) < 45 or not data.startswith(b"\x89PNG\r\n\x1a\n"):
         raise SystemExit("entry.png is not a PNG")
+    if b"IEND" not in data[-12:]:
+        raise SystemExit("entry.png is truncated (no IEND chunk)")
     if len(data) > 1_048_576:
         raise SystemExit(f"entry.png is {len(data)} bytes, over 1 MiB")
     width = int.from_bytes(data[16:20], "big")
@@ -29,6 +31,7 @@ def main() -> None:
     target = Path("/output/entry.png")
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, target)
+    check_gate(target)  # re-validate what actually landed in /output
     print(f"wrote {target} ({target.stat().st_size} bytes)")
 
 
